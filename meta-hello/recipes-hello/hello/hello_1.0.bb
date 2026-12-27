@@ -1,15 +1,13 @@
-SUMMARY = "Minimal hello world"
+SUMMARY = "Minimal hello world in Rust"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
-SRC_URI = "file://hello.c"
+inherit cargo
+
+SRC_URI = " \
+    file://Cargo.toml \
+    file://Cargo.lock \
+    file://src/main.rs \
+"
 
 S = "${UNPACKDIR}"
-
-do_compile() {
-    ${CC} ${CFLAGS} ${LDFLAGS} hello.c -o hello
-}
-
-do_install() {
-    install -D -m 0755 hello ${D}${bindir}/hello
-}
