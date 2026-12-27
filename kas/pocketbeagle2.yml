@@ -6,32 +6,36 @@ distro: poky
 target: hello-image
 
 repos:
-  # The project itself (the directory holding this file)
+  # The project itself (the top of this repository)
   this:
     layers:
-      meta-hello:
+      layers/meta-hello:
 
   # Poky is no longer released as a combined repo after walnascar; it is now
   # bitbake + openembedded-core + meta-yocto (which provides the poky distro).
   bitbake:
+    path: layers/bitbake
     url: https://git.openembedded.org/bitbake
     branch: "2.18"
     layers:
       .: disabled
 
   openembedded-core:
+    path: layers/openembedded-core
     url: https://git.openembedded.org/openembedded-core
     branch: wrynose
     layers:
       meta:
 
   meta-yocto:
+    path: layers/meta-yocto
     url: https://git.yoctoproject.org/meta-yocto
     branch: wrynose
     layers:
       meta-poky:
 
   meta-ti:
+    path: layers/meta-ti
     url: https://git.yoctoproject.org/meta-ti
     branch: wrynose
     layers:
@@ -39,6 +43,7 @@ repos:
       meta-beagle:
 
   meta-arm:
+    path: layers/meta-arm
     url: https://git.yoctoproject.org/meta-arm
     branch: wrynose
     layers:
@@ -47,10 +52,12 @@ repos:
 
   # Container support (Podman)
   meta-virtualization:
+    path: layers/meta-virtualization
     url: https://git.yoctoproject.org/meta-virtualization
     branch: wrynose
 
   meta-openembedded:
+    path: layers/meta-openembedded
     url: https://git.openembedded.org/meta-openembedded
     branch: wrynose
     layers:
@@ -60,6 +67,10 @@ repos:
       meta-filesystems:
 
 local_conf_header:
+  cache: |
+    # Kept outside build/, so deleting build/ does not lose downloads or sstate
+    DL_DIR = "${TOPDIR}/../downloads"
+    SSTATE_DIR = "${TOPDIR}/../sstate-cache"
   containers: |
     DISTRO_FEATURES:append = " virtualization"
     CONTAINER_PROFILE = "podman"

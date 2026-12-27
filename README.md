@@ -4,10 +4,21 @@ Minimal Yocto project: Poky (`wrynose`, via bitbake + openembedded-core + meta-y
 layer (`meta-hello`) containing a `hello` program written in Rust and `hello-image`.
 
     pipx install kas
-    kas build kas.yml
+    kas build kas/pocketbeagle2.yml
 
 Image: `build/deploy-ti/images/pocketbeagle2/hello-image-pocketbeagle2.rootfs.wic.xz`
 Flash to an SD card (e.g. `xzcat ... | sudo dd of=/dev/sdX bs=4M conv=fsync`), boot, log in as `root`, run `hello`.
+
+Run `kas` from the top of the repository: the layer and build paths are relative to it.
+
+## Layout
+
+    kas/                kas configuration and lock file
+    layers/meta-hello/  this project's layer
+    layers/*            other layers, cloned by kas
+    downloads/          source downloads, created by the build
+    sstate-cache/       shared state cache, created by the build
+    build/              build output
 
 ## Flashing and console
 
@@ -16,8 +27,8 @@ Flash to an SD card (e.g. `xzcat ... | sudo dd of=/dev/sdX bs=4M conv=fsync`), b
 
 ## Reproducible builds
 
-`kas.lock.yml` pins every layer to an exact commit and is picked up automatically.
-To update the layers: `kas dump --lock --inplace kas.yml`.
+`kas/pocketbeagle2.lock.yml` pins every layer to an exact commit and is picked up automatically.
+To update the layers: `kas dump --lock --inplace kas/pocketbeagle2.yml`.
 
 ## USB network
 

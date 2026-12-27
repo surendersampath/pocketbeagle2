@@ -12,7 +12,7 @@ if [[ -z "$DEV" ]]; then
     exit 1
 fi
 [[ -b "$DEV" ]] || { echo "Not a block device: $DEV" >&2; exit 1; }
-[[ -f "$IMG" ]] || { echo "Image not found: $IMG (run kas build kas.yml first)" >&2; exit 1; }
+[[ -f "$IMG" ]] || { echo "Image not found: $IMG (run kas build kas/pocketbeagle2.yml first)" >&2; exit 1; }
 
 # Must be a whole disk, not a partition.
 [[ "$(lsblk -ndo TYPE "$DEV")" == "disk" ]] || { echo "$DEV is not a whole disk (use /dev/sdX, not /dev/sdX1)" >&2; exit 1; }

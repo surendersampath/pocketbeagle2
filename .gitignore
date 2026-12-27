@@ -1,5 +1,7 @@
 # kas build output and fetched layer repos
 build/
+downloads/
+sstate-cache/
 bitbake/
 openembedded-core/
 meta-yocto/
