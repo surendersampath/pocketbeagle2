@@ -48,6 +48,9 @@ repos:
 local_conf_header:
   hello: |
     IMAGE_FSTYPES = "wic.xz"
+  devlogin: |
+    # Development only: log in as root with no password. Remove for production.
+    EXTRA_IMAGE_FEATURES += "empty-root-password allow-empty-password allow-root-login"
   limits: |
     # Keep RAM use down (builds were OOM-killed on an 11 GB machine)
     BB_NUMBER_THREADS = "4"
