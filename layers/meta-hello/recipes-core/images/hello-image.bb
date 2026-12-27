@@ -5,6 +5,9 @@ inherit core-image
 
 IMAGE_INSTALL = "packagegroup-core-boot hello ${CORE_IMAGE_EXTRA_INSTALL}"
 
+# SSH server (root logs in with no password, see devlogin in kas/pocketbeagle2.yml)
+IMAGE_FEATURES += "ssh-server-dropbear"
+
 # USB network adapter (pulls in the gadget modules it depends on)
 IMAGE_INSTALL += "kernel-module-g-ether"
 

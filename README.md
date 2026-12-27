@@ -40,7 +40,12 @@ the PC's internet connection and DNS with the board:
         802-3-ethernet.mac-address 02:50:42:32:00:02 \
         ipv4.method shared ipv4.addresses 192.168.7.1/24
 
-Then `ping 192.168.7.2`. There is no SSH server; log in over the serial console.
+Then `ping 192.168.7.2` and `ssh root@192.168.7.2` (no password). This is a development login:
+remove `devlogin` from `kas/pocketbeagle2.yml` before putting the board on a shared network.
+
+The board makes new SSH host keys after each flash. If `ssh` then warns that the host
+identification has changed, run `ssh-keygen -R 192.168.7.2` on the PC.
+
 If the board reaches `192.168.7.1` but not the internet, check the PC's firewall
 (Docker's forwarding rules can block it).
 
