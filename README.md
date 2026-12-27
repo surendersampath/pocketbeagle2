@@ -18,3 +18,17 @@ Flash to an SD card (e.g. `xzcat ... | sudo dd of=/dev/sdX bs=4M conv=fsync`), b
 
 `kas.lock.yml` pins every layer to an exact commit and is picked up automatically.
 To update the layers: `kas dump --lock --inplace kas.yml`.
+
+## USB network
+
+Connect the board's USB-C port to a PC and the board appears there as a network adapter.
+The board is `192.168.7.2`; give the PC `192.168.7.1`. With NetworkManager, this also shares
+the PC's internet connection and DNS with the board:
+
+    nmcli connection add type ethernet ifname '*' con-name pocketbeagle2 \
+        802-3-ethernet.mac-address 02:50:42:32:00:02 \
+        ipv4.method shared ipv4.addresses 192.168.7.1/24
+
+Then `ping 192.168.7.2`. There is no SSH server; log in over the serial console.
+If the board reaches `192.168.7.1` but not the internet, check the PC's firewall
+(Docker's forwarding rules can block it).
