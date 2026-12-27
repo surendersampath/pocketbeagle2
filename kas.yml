@@ -45,7 +45,24 @@ repos:
       meta-arm:
       meta-arm-toolchain:
 
+  # Container support (Podman)
+  meta-virtualization:
+    url: https://git.yoctoproject.org/meta-virtualization
+    branch: wrynose
+
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    branch: wrynose
+    layers:
+      meta-oe:
+      meta-python:
+      meta-networking:
+      meta-filesystems:
+
 local_conf_header:
+  containers: |
+    DISTRO_FEATURES:append = " virtualization"
+    CONTAINER_PROFILE = "podman"
   hello: |
     IMAGE_FSTYPES = "wic.xz"
   devlogin: |

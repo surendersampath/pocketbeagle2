@@ -12,3 +12,7 @@ overrides:
       commit: eebb2953399d61052a57d27649e6d5ec47691a60
     meta-arm:
       commit: 673e8d7c5dcd14de58092eb73e6ecc5eee5c1735
+    meta-virtualization:
+      commit: 1ee467f53b170aa6a86283942c31885af15c3bb6
+    meta-openembedded:
+      commit: bb4179b4cd0fb7ad7774db3c3cf3e1faac2ce915

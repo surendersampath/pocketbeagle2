@@ -5,3 +5,5 @@ openembedded-core/
 meta-yocto/
 meta-ti/
 meta-arm/
+meta-virtualization/
+meta-openembedded/
