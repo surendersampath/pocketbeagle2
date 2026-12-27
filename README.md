@@ -32,3 +32,16 @@ the PC's internet connection and DNS with the board:
 Then `ping 192.168.7.2`. There is no SSH server; log in over the serial console.
 If the board reaches `192.168.7.1` but not the internet, check the PC's firewall
 (Docker's forwarding rules can block it).
+
+## Containers (Podman)
+
+Podman runs as root only. The board has 512 MB of RAM, so keep containers small, and use an
+SD card of 4 GB or more (the image reserves about 2 GB for container images).
+
+    podman info                              # expect cgroup v2 and the overlay driver
+    podman load -i image.tar                 # an arm64 image saved on the PC
+    podman run --rm --network=none IMAGE     # no networking
+    podman run --rm IMAGE                    # bridge networking
+
+`podman pull` needs the USB network above with internet sharing, and a correct clock
+(`chrony` sets it once the board is online; check with `date`).
