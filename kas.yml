@@ -1,0 +1,54 @@
+header:
+  version: 14
+
+machine: pocketbeagle2
+distro: poky
+target: hello-image
+
+repos:
+  # The project itself (the directory holding this file)
+  this:
+    layers:
+      meta-hello:
+
+  # Poky is no longer released as a combined repo after walnascar; it is now
+  # bitbake + openembedded-core + meta-yocto (which provides the poky distro).
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    branch: "2.18"
+    layers:
+      .: disabled
+
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
+    branch: wrynose
+    layers:
+      meta:
+
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    branch: wrynose
+    layers:
+      meta-poky:
+
+  meta-ti:
+    url: https://git.yoctoproject.org/meta-ti
+    branch: wrynose
+    layers:
+      meta-ti-bsp:
+      meta-beagle:
+
+  meta-arm:
+    url: https://git.yoctoproject.org/meta-arm
+    branch: wrynose
+    layers:
+      meta-arm:
+      meta-arm-toolchain:
+
+local_conf_header:
+  hello: |
+    IMAGE_FSTYPES = "wic.xz"
+  limits: |
+    # Keep RAM use down (builds were OOM-killed on an 11 GB machine)
+    BB_NUMBER_THREADS = "4"
+    PARALLEL_MAKE = "-j4"

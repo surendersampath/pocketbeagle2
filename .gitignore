@@ -1,0 +1,7 @@
+# kas build output and fetched layer repos
+build/
+bitbake/
+openembedded-core/
+meta-yocto/
+meta-ti/
+meta-arm/
